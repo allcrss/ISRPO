@@ -6,7 +6,7 @@ namespace ISRPO
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Number checker");
+            Console.WriteLine("Number checker (master version)");
             Console.Write("Enter an integer number: ");
             int n = Convert.ToInt32(Console.ReadLine());
 
