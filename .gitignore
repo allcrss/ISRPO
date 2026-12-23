@@ -1,0 +1,23 @@
+# Временные файлы Visual Studio
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.cache
+*.Cache
+Resource.Designer.cs
+
+# Результаты сборки
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+
+# Прочие временные файлы
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.log
+*.tmp
