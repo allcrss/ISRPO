@@ -19,18 +19,7 @@ namespace ISRPO
                 case 1:
                     Console.Write("Enter an integer number: ");
                     int n = Convert.ToInt32(Console.ReadLine());
-                    if (n > 0)
-                    {
-                        Console.WriteLine("The number is positive");
-                    }
-                    else if (n < 0)
-                    {
-                        Console.WriteLine("The number is negative");
-                    }
-                    else
-                    {
-                        Console.WriteLine("The number is zero");
-                    }
+                    CheckSign(n);
                     break;
                 case 2:
                     Console.WriteLine("Exit");
@@ -38,6 +27,22 @@ namespace ISRPO
                 default:
                     Console.WriteLine("Invalid menu item entered");
                     break;
+            }
+        }
+
+        static void CheckSign(int n)
+        {
+            if (n > 0)
+            {
+                Console.WriteLine("The number is positive");
+            }
+            else if (n < 0)
+            {
+                Console.WriteLine("The number is negative");
+            }
+            else
+            {
+                Console.WriteLine("The number is zero");
             }
         }
     }
