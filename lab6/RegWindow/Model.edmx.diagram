@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c405d2f8f35b43f6a35d2485bd5406cd" Name="Diagram1">
+        <EntityTypeShape EntityType="Lepehina_EmploymentBuroModel.Вакансии" Width="1.5" PointX="5.25" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Lepehina_EmploymentBuroModel.ВидыДеятельности" Width="1.5" PointX="0.75" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="Lepehina_EmploymentBuroModel.ДоговорыТрудоустройства" Width="1.5" PointX="8.25" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Lepehina_EmploymentBuroModel.Пользователь" Width="1.5" PointX="11" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="Lepehina_EmploymentBuroModel.Работодатели" Width="1.5" PointX="3" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Lepehina_EmploymentBuroModel.СекретныйВопрос" Width="1.5" PointX="8.75" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Lepehina_EmploymentBuroModel.Соискатели" Width="1.5" PointX="6" PointY="7.5" IsExpanded="true" />
+        <AssociationConnector Association="Lepehina_EmploymentBuroModel.FK__Вакансии__КодРаб__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="Lepehina_EmploymentBuroModel.FK__Работодат__КодВи__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="Lepehina_EmploymentBuroModel.FK__ДоговорыТ__КодРа__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="Lepehina_EmploymentBuroModel.FK__ДоговорыТ__КодСо__59FA5E80" ManuallyRouted="false" />
+        <AssociationConnector Association="Lepehina_EmploymentBuroModel.FK__Пользоват__КодСе__4CA06362" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

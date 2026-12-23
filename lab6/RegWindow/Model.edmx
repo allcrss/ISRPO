@@ -1,0 +1,446 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище Lepehina_EmploymentBuroModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Вакансии">
+          <Key>
+            <PropertyRef Name="КодВакансии" />
+          </Key>
+          <Property Name="КодВакансии" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="КодРаботодателя" Type="int" Nullable="false" />
+          <Property Name="Должность" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Оклад" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="СтатусОткрыта" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ВидыДеятельности">
+          <Key>
+            <PropertyRef Name="КодВидаДеятельности" />
+          </Key>
+          <Property Name="КодВидаДеятельности" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Наименование" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ДоговорыТрудоустройства">
+          <Key>
+            <PropertyRef Name="КодДоговора" />
+          </Key>
+          <Property Name="КодДоговора" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="КодСоискателя" Type="int" Nullable="false" />
+          <Property Name="КодРаботодателя" Type="int" Nullable="false" />
+          <Property Name="Должность" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Комиссионные" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="ДатаЗаключения" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Пользователь">
+          <Key>
+            <PropertyRef Name="КодПользователя" />
+          </Key>
+          <Property Name="КодПользователя" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Фамилия" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Имя" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ЭлектроннаяПочта" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Пароль" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="КодовоеСлово" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ОтветНаСекретныйВопрос" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="КодСекретногоВопроса" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Работодатели">
+          <Key>
+            <PropertyRef Name="КодРаботодателя" />
+          </Key>
+          <Property Name="КодРаботодателя" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Название" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="КодВидаДеятельности" Type="int" Nullable="false" />
+          <Property Name="Адрес" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Телефон" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="СекретныйВопрос">
+          <Key>
+            <PropertyRef Name="КодСекретногоВопроса" />
+          </Key>
+          <Property Name="КодСекретногоВопроса" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="СекретныйВопрос1" Type="nvarchar" MaxLength="150" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Соискатели">
+          <Key>
+            <PropertyRef Name="КодСоискателя" />
+          </Key>
+          <Property Name="КодСоискателя" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Фамилия" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Имя" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Отчество" Type="nvarchar" MaxLength="50" />
+          <Property Name="Квалификация" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Профессия" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ИныеДанные" Type="nvarchar(max)" />
+        </EntityType>
+        <Association Name="FK__Вакансии__КодРаб__5629CD9C">
+          <End Role="Работодатели" Type="Self.Работодатели" Multiplicity="1" />
+          <End Role="Вакансии" Type="Self.Вакансии" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Работодатели">
+              <PropertyRef Name="КодРаботодателя" />
+            </Principal>
+            <Dependent Role="Вакансии">
+              <PropertyRef Name="КодРаботодателя" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ДоговорыТ__КодРа__5AEE82B9">
+          <End Role="Работодатели" Type="Self.Работодатели" Multiplicity="1" />
+          <End Role="ДоговорыТрудоустройства" Type="Self.ДоговорыТрудоустройства" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Работодатели">
+              <PropertyRef Name="КодРаботодателя" />
+            </Principal>
+            <Dependent Role="ДоговорыТрудоустройства">
+              <PropertyRef Name="КодРаботодателя" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ДоговорыТ__КодСо__59FA5E80">
+          <End Role="Соискатели" Type="Self.Соискатели" Multiplicity="1" />
+          <End Role="ДоговорыТрудоустройства" Type="Self.ДоговорыТрудоустройства" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Соискатели">
+              <PropertyRef Name="КодСоискателя" />
+            </Principal>
+            <Dependent Role="ДоговорыТрудоустройства">
+              <PropertyRef Name="КодСоискателя" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Пользоват__КодСе__4CA06362">
+          <End Role="СекретныйВопрос" Type="Self.СекретныйВопрос" Multiplicity="1" />
+          <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="СекретныйВопрос">
+              <PropertyRef Name="КодСекретногоВопроса" />
+            </Principal>
+            <Dependent Role="Пользователь">
+              <PropertyRef Name="КодСекретногоВопроса" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Работодат__КодВи__5165187F">
+          <End Role="ВидыДеятельности" Type="Self.ВидыДеятельности" Multiplicity="1" />
+          <End Role="Работодатели" Type="Self.Работодатели" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ВидыДеятельности">
+              <PropertyRef Name="КодВидаДеятельности" />
+            </Principal>
+            <Dependent Role="Работодатели">
+              <PropertyRef Name="КодВидаДеятельности" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище Lepehina_EmploymentBuroModelContainer">
+          <EntitySet Name="Вакансии" EntityType="Self.Вакансии" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ВидыДеятельности" EntityType="Self.ВидыДеятельности" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ДоговорыТрудоустройства" EntityType="Self.ДоговорыТрудоустройства" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Пользователь" EntityType="Self.Пользователь" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Работодатели" EntityType="Self.Работодатели" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="СекретныйВопрос" EntityType="Self.СекретныйВопрос" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Соискатели" EntityType="Self.Соискатели" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Вакансии__КодРаб__5629CD9C" Association="Self.FK__Вакансии__КодРаб__5629CD9C">
+            <End Role="Работодатели" EntitySet="Работодатели" />
+            <End Role="Вакансии" EntitySet="Вакансии" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ДоговорыТ__КодРа__5AEE82B9" Association="Self.FK__ДоговорыТ__КодРа__5AEE82B9">
+            <End Role="Работодатели" EntitySet="Работодатели" />
+            <End Role="ДоговорыТрудоустройства" EntitySet="ДоговорыТрудоустройства" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ДоговорыТ__КодСо__59FA5E80" Association="Self.FK__ДоговорыТ__КодСо__59FA5E80">
+            <End Role="Соискатели" EntitySet="Соискатели" />
+            <End Role="ДоговорыТрудоустройства" EntitySet="ДоговорыТрудоустройства" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Пользоват__КодСе__4CA06362" Association="Self.FK__Пользоват__КодСе__4CA06362">
+            <End Role="СекретныйВопрос" EntitySet="СекретныйВопрос" />
+            <End Role="Пользователь" EntitySet="Пользователь" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Работодат__КодВи__5165187F" Association="Self.FK__Работодат__КодВи__5165187F">
+            <End Role="ВидыДеятельности" EntitySet="ВидыДеятельности" />
+            <End Role="Работодатели" EntitySet="Работодатели" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Lepehina_EmploymentBuroModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Вакансии">
+          <Key>
+            <PropertyRef Name="КодВакансии" />
+          </Key>
+          <Property Name="КодВакансии" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="КодРаботодателя" Type="Int32" Nullable="false" />
+          <Property Name="Должность" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Оклад" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="СтатусОткрыта" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Работодатели" Relationship="Self.FK__Вакансии__КодРаб__5629CD9C" FromRole="Вакансии" ToRole="Работодатели" />
+        </EntityType>
+        <EntityType Name="ВидыДеятельности">
+          <Key>
+            <PropertyRef Name="КодВидаДеятельности" />
+          </Key>
+          <Property Name="КодВидаДеятельности" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Наименование" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Работодатели" Relationship="Self.FK__Работодат__КодВи__5165187F" FromRole="ВидыДеятельности" ToRole="Работодатели" />
+        </EntityType>
+        <EntityType Name="ДоговорыТрудоустройства">
+          <Key>
+            <PropertyRef Name="КодДоговора" />
+          </Key>
+          <Property Name="КодДоговора" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="КодСоискателя" Type="Int32" Nullable="false" />
+          <Property Name="КодРаботодателя" Type="Int32" Nullable="false" />
+          <Property Name="Должность" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Комиссионные" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="ДатаЗаключения" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="Работодатели" Relationship="Self.FK__ДоговорыТ__КодРа__5AEE82B9" FromRole="ДоговорыТрудоустройства" ToRole="Работодатели" />
+          <NavigationProperty Name="Соискатели" Relationship="Self.FK__ДоговорыТ__КодСо__59FA5E80" FromRole="ДоговорыТрудоустройства" ToRole="Соискатели" />
+        </EntityType>
+        <EntityType Name="Пользователь">
+          <Key>
+            <PropertyRef Name="КодПользователя" />
+          </Key>
+          <Property Name="КодПользователя" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Фамилия" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Имя" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ЭлектроннаяПочта" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Пароль" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="КодовоеСлово" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ОтветНаСекретныйВопрос" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="КодСекретногоВопроса" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="СекретныйВопрос" Relationship="Self.FK__Пользоват__КодСе__4CA06362" FromRole="Пользователь" ToRole="СекретныйВопрос" />
+        </EntityType>
+        <EntityType Name="Работодатели">
+          <Key>
+            <PropertyRef Name="КодРаботодателя" />
+          </Key>
+          <Property Name="КодРаботодателя" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Название" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="КодВидаДеятельности" Type="Int32" Nullable="false" />
+          <Property Name="Адрес" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Телефон" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Вакансии" Relationship="Self.FK__Вакансии__КодРаб__5629CD9C" FromRole="Работодатели" ToRole="Вакансии" />
+          <NavigationProperty Name="ВидыДеятельности" Relationship="Self.FK__Работодат__КодВи__5165187F" FromRole="Работодатели" ToRole="ВидыДеятельности" />
+          <NavigationProperty Name="ДоговорыТрудоустройства" Relationship="Self.FK__ДоговорыТ__КодРа__5AEE82B9" FromRole="Работодатели" ToRole="ДоговорыТрудоустройства" />
+        </EntityType>
+        <EntityType Name="СекретныйВопрос">
+          <Key>
+            <PropertyRef Name="КодСекретногоВопроса" />
+          </Key>
+          <Property Name="КодСекретногоВопроса" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="СекретныйВопрос1" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Пользователь" Relationship="Self.FK__Пользоват__КодСе__4CA06362" FromRole="СекретныйВопрос" ToRole="Пользователь" />
+        </EntityType>
+        <EntityType Name="Соискатели">
+          <Key>
+            <PropertyRef Name="КодСоискателя" />
+          </Key>
+          <Property Name="КодСоискателя" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Фамилия" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Имя" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Отчество" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Квалификация" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Профессия" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ИныеДанные" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ДоговорыТрудоустройства" Relationship="Self.FK__ДоговорыТ__КодСо__59FA5E80" FromRole="Соискатели" ToRole="ДоговорыТрудоустройства" />
+        </EntityType>
+        <Association Name="FK__Вакансии__КодРаб__5629CD9C">
+          <End Role="Работодатели" Type="Self.Работодатели" Multiplicity="1" />
+          <End Role="Вакансии" Type="Self.Вакансии" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Работодатели">
+              <PropertyRef Name="КодРаботодателя" />
+            </Principal>
+            <Dependent Role="Вакансии">
+              <PropertyRef Name="КодРаботодателя" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Работодат__КодВи__5165187F">
+          <End Role="ВидыДеятельности" Type="Self.ВидыДеятельности" Multiplicity="1" />
+          <End Role="Работодатели" Type="Self.Работодатели" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ВидыДеятельности">
+              <PropertyRef Name="КодВидаДеятельности" />
+            </Principal>
+            <Dependent Role="Работодатели">
+              <PropertyRef Name="КодВидаДеятельности" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ДоговорыТ__КодРа__5AEE82B9">
+          <End Role="Работодатели" Type="Self.Работодатели" Multiplicity="1" />
+          <End Role="ДоговорыТрудоустройства" Type="Self.ДоговорыТрудоустройства" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Работодатели">
+              <PropertyRef Name="КодРаботодателя" />
+            </Principal>
+            <Dependent Role="ДоговорыТрудоустройства">
+              <PropertyRef Name="КодРаботодателя" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ДоговорыТ__КодСо__59FA5E80">
+          <End Role="Соискатели" Type="Self.Соискатели" Multiplicity="1" />
+          <End Role="ДоговорыТрудоустройства" Type="Self.ДоговорыТрудоустройства" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Соискатели">
+              <PropertyRef Name="КодСоискателя" />
+            </Principal>
+            <Dependent Role="ДоговорыТрудоустройства">
+              <PropertyRef Name="КодСоискателя" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Пользоват__КодСе__4CA06362">
+          <End Role="СекретныйВопрос" Type="Self.СекретныйВопрос" Multiplicity="1" />
+          <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="СекретныйВопрос">
+              <PropertyRef Name="КодСекретногоВопроса" />
+            </Principal>
+            <Dependent Role="Пользователь">
+              <PropertyRef Name="КодСекретногоВопроса" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Lepehina_EmploymentBuroEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Вакансии" EntityType="Self.Вакансии" />
+          <EntitySet Name="ВидыДеятельности" EntityType="Self.ВидыДеятельности" />
+          <EntitySet Name="ДоговорыТрудоустройства" EntityType="Self.ДоговорыТрудоустройства" />
+          <EntitySet Name="Пользователь" EntityType="Self.Пользователь" />
+          <EntitySet Name="Работодатели" EntityType="Self.Работодатели" />
+          <EntitySet Name="СекретныйВопрос" EntityType="Self.СекретныйВопрос" />
+          <EntitySet Name="Соискатели" EntityType="Self.Соискатели" />
+          <AssociationSet Name="FK__Вакансии__КодРаб__5629CD9C" Association="Self.FK__Вакансии__КодРаб__5629CD9C">
+            <End Role="Работодатели" EntitySet="Работодатели" />
+            <End Role="Вакансии" EntitySet="Вакансии" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Работодат__КодВи__5165187F" Association="Self.FK__Работодат__КодВи__5165187F">
+            <End Role="ВидыДеятельности" EntitySet="ВидыДеятельности" />
+            <End Role="Работодатели" EntitySet="Работодатели" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ДоговорыТ__КодРа__5AEE82B9" Association="Self.FK__ДоговорыТ__КодРа__5AEE82B9">
+            <End Role="Работодатели" EntitySet="Работодатели" />
+            <End Role="ДоговорыТрудоустройства" EntitySet="ДоговорыТрудоустройства" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ДоговорыТ__КодСо__59FA5E80" Association="Self.FK__ДоговорыТ__КодСо__59FA5E80">
+            <End Role="Соискатели" EntitySet="Соискатели" />
+            <End Role="ДоговорыТрудоустройства" EntitySet="ДоговорыТрудоустройства" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Пользоват__КодСе__4CA06362" Association="Self.FK__Пользоват__КодСе__4CA06362">
+            <End Role="СекретныйВопрос" EntitySet="СекретныйВопрос" />
+            <End Role="Пользователь" EntitySet="Пользователь" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище Lepehina_EmploymentBuroModelContainer" CdmEntityContainer="Lepehina_EmploymentBuroEntities">
+          <EntitySetMapping Name="Вакансии">
+            <EntityTypeMapping TypeName="Lepehina_EmploymentBuroModel.Вакансии">
+              <MappingFragment StoreEntitySet="Вакансии">
+                <ScalarProperty Name="КодВакансии" ColumnName="КодВакансии" />
+                <ScalarProperty Name="КодРаботодателя" ColumnName="КодРаботодателя" />
+                <ScalarProperty Name="Должность" ColumnName="Должность" />
+                <ScalarProperty Name="Оклад" ColumnName="Оклад" />
+                <ScalarProperty Name="СтатусОткрыта" ColumnName="СтатусОткрыта" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ВидыДеятельности">
+            <EntityTypeMapping TypeName="Lepehina_EmploymentBuroModel.ВидыДеятельности">
+              <MappingFragment StoreEntitySet="ВидыДеятельности">
+                <ScalarProperty Name="КодВидаДеятельности" ColumnName="КодВидаДеятельности" />
+                <ScalarProperty Name="Наименование" ColumnName="Наименование" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ДоговорыТрудоустройства">
+            <EntityTypeMapping TypeName="Lepehina_EmploymentBuroModel.ДоговорыТрудоустройства">
+              <MappingFragment StoreEntitySet="ДоговорыТрудоустройства">
+                <ScalarProperty Name="КодДоговора" ColumnName="КодДоговора" />
+                <ScalarProperty Name="КодСоискателя" ColumnName="КодСоискателя" />
+                <ScalarProperty Name="КодРаботодателя" ColumnName="КодРаботодателя" />
+                <ScalarProperty Name="Должность" ColumnName="Должность" />
+                <ScalarProperty Name="Комиссионные" ColumnName="Комиссионные" />
+                <ScalarProperty Name="ДатаЗаключения" ColumnName="ДатаЗаключения" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Пользователь">
+            <EntityTypeMapping TypeName="Lepehina_EmploymentBuroModel.Пользователь">
+              <MappingFragment StoreEntitySet="Пользователь">
+                <ScalarProperty Name="КодПользователя" ColumnName="КодПользователя" />
+                <ScalarProperty Name="Фамилия" ColumnName="Фамилия" />
+                <ScalarProperty Name="Имя" ColumnName="Имя" />
+                <ScalarProperty Name="ЭлектроннаяПочта" ColumnName="ЭлектроннаяПочта" />
+                <ScalarProperty Name="Пароль" ColumnName="Пароль" />
+                <ScalarProperty Name="КодовоеСлово" ColumnName="КодовоеСлово" />
+                <ScalarProperty Name="ОтветНаСекретныйВопрос" ColumnName="ОтветНаСекретныйВопрос" />
+                <ScalarProperty Name="КодСекретногоВопроса" ColumnName="КодСекретногоВопроса" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Работодатели">
+            <EntityTypeMapping TypeName="Lepehina_EmploymentBuroModel.Работодатели">
+              <MappingFragment StoreEntitySet="Работодатели">
+                <ScalarProperty Name="КодРаботодателя" ColumnName="КодРаботодателя" />
+                <ScalarProperty Name="Название" ColumnName="Название" />
+                <ScalarProperty Name="КодВидаДеятельности" ColumnName="КодВидаДеятельности" />
+                <ScalarProperty Name="Адрес" ColumnName="Адрес" />
+                <ScalarProperty Name="Телефон" ColumnName="Телефон" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="СекретныйВопрос">
+            <EntityTypeMapping TypeName="Lepehina_EmploymentBuroModel.СекретныйВопрос">
+              <MappingFragment StoreEntitySet="СекретныйВопрос">
+                <ScalarProperty Name="КодСекретногоВопроса" ColumnName="КодСекретногоВопроса" />
+                <ScalarProperty Name="СекретныйВопрос1" ColumnName="СекретныйВопрос1" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Соискатели">
+            <EntityTypeMapping TypeName="Lepehina_EmploymentBuroModel.Соискатели">
+              <MappingFragment StoreEntitySet="Соискатели">
+                <ScalarProperty Name="КодСоискателя" ColumnName="КодСоискателя" />
+                <ScalarProperty Name="Фамилия" ColumnName="Фамилия" />
+                <ScalarProperty Name="Имя" ColumnName="Имя" />
+                <ScalarProperty Name="Отчество" ColumnName="Отчество" />
+                <ScalarProperty Name="Квалификация" ColumnName="Квалификация" />
+                <ScalarProperty Name="Профессия" ColumnName="Профессия" />
+                <ScalarProperty Name="ИныеДанные" ColumnName="ИныеДанные" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
